@@ -39,6 +39,7 @@ try {
     Comprobar ($d -match '== Sistema' -and $d -match 'Musica' -and $d -match '== Estabilidad') 'el diagnostico termina'
     if (([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
         $k = & "$s\traza-kernel.ps1" -Segundos 3 | Out-String
+        $k
         Comprobar ($k -match '%  ntoskrnl') 'la traza identifica modulos del kernel'
     } else { 'omitida - la traza necesita administrador' }
     "$script:n comprobaciones correctas"

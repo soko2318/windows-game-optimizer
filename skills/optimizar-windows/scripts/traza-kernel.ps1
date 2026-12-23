@@ -29,7 +29,7 @@ try {
         if ($n -eq 'PerfInfo' -and $k -eq 'SampleProf') { [void]$m.Add(@((Hex $c[19]), [uint32]$c[20].Trim())) }
         elseif ($n -eq 'Image' -and $k -in 'DCStart', 'DCEnd', 'Load') {
             $b = Hex $c[19]
-            if ($b -ge 0xFFFF800000000000L -or $b -gt [uint64][long]::MaxValue) { $img[$b] = @((Hex $c[20]), $c[-1].Trim().Trim('"').Split('\')[-1]) }
+            if ($b -gt [uint64][long]::MaxValue) { $img[$b] = @((Hex $c[20]), $c[-1].Trim().Trim('"').Split('\')[-1]) }
         }
         elseif ($n -eq 'Thread' -and $k -in 'DCStart', 'Start' -and (Hex $c[19]) -eq 4) { [void]$hilos.Add([uint32](Hex $c[20])) }
     }
@@ -43,7 +43,7 @@ try {
         if ($i -ge 0 -and $x[0] - $bases[$i] -lt $img[$bases[$i]][0]) { $mod = $img[$bases[$i]][1] }
         $cuenta[$mod]++
     }
-    "Muestras de CPU en System: $total en $Segundos s"
+    "Muestras de CPU en System: $total en $Segundos s (grabadas: $($m.Count), modulos: $($img.Count), hilos de System: $($hilos.Count))"
     if ($total) { $cuenta.GetEnumerator() | Sort-Object Value -Descending | Select-Object -First 10 | ForEach-Object { "$([math]::Round($_.Value/$total*100)) %  $($_.Key)" } }
     'ntoskrnl.exe es el propio Windows y suele trabajar por encargo de otro driver de la lista.'
 }

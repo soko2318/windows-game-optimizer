@@ -7,12 +7,13 @@ permissions:
 jobs:
   windows:
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-2022, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Windows PowerShell 5.1
         shell: powershell
         run: ./tests/probar.ps1
