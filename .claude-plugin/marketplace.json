@@ -1,0 +1,12 @@
+{
+  "name": "windows-game-optimizer",
+  "owner": { "name": "windows-game-optimizer contributors" },
+  "metadata": { "description": "Optimización segura y reversible de Windows 10 y 11 para juegos." },
+  "plugins": [
+    {
+      "name": "windows-game-optimizer",
+      "source": "./",
+      "description": "Diagnostica y optimiza Windows 10 y 11 para juegos con cambios seguros, verificados y reversibles."
+    }
+  ]
+}

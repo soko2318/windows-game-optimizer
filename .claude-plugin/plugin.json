@@ -1,0 +1,8 @@
+{
+  "name": "windows-game-optimizer",
+  "version": "0.1.0",
+  "description": "Diagnostica y optimiza Windows 10 y 11 para juegos con cambios seguros, verificados y reversibles.",
+  "author": { "name": "windows-game-optimizer contributors" },
+  "license": "MIT",
+  "keywords": ["windows", "windows-11", "windows-10", "gaming", "performance"]
+}
