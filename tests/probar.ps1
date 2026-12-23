@@ -40,7 +40,8 @@ try {
     if (([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
         $k = & "$s\traza-kernel.ps1" -Segundos 3 | Out-String
         $k
-        Comprobar ($k -match '%  ntoskrnl') 'la traza identifica modulos del kernel'
+        if ($k -match 'SIN MUESTRAS') { 'omitida - este equipo no ofrece muestras de CPU' }
+        else { Comprobar ($k -match '%  ntoskrnl') 'la traza identifica modulos del kernel' }
     } else { 'omitida - la traza necesita administrador' }
     "$script:n comprobaciones correctas"
 }

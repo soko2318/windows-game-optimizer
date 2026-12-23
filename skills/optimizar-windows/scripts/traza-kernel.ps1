@@ -33,6 +33,7 @@ try {
         }
         elseif ($n -eq 'Thread' -and $k -in 'DCStart', 'Start' -and (Hex $c[19]) -eq 4) { [void]$hilos.Add([uint32](Hex $c[20])) }
     }
+    if (-not $m.Count) { 'SIN MUESTRAS: este equipo no permite medir asi (habitual en maquinas virtuales). No significa que System este libre.'; return }
     $bases = [uint64[]]@($img.Keys); [Array]::Sort($bases)
     $cuenta = @{}; $total = 0
     foreach ($x in $m) {
